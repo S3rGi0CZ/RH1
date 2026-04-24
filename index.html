@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Hat AI Solutions | Enterprise Banking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rhRed: '#EE0000',
+                        rhBlack: '#151515',
+                        rhGray: '#F3F4F6',
+                        rhDark: '#212427'
+                    },
+                    fontFamily: {
+                        sans: ['RedHatDisplay', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;600;700&display=swap');
+        body { font-family: 'Red Hat Display', sans-serif; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .rh-gradient { background: linear-gradient(135deg, #151515 0%, #333 100%); }
+        
+        #objection-modal { transition: opacity 0.3s ease; }
+        .modal-hidden { opacity: 0; pointer-events: none; }
+        .modal-active { opacity: 1; pointer-events: auto; }
+    </style>
+</head>
+<body class="bg-rhGray text-rhBlack min-h-screen flex flex-col relative">
+
+    <nav class="bg-white border-b-2 border-rhRed shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-brands fa-redhat text-rhRed text-3xl mr-3"></i>
+                    <span class="font-bold text-xl tracking-tight hidden sm:block">Red Hat AI Solutions</span>
+                </div>
+                <div class="flex space-x-1 items-center overflow-x-auto text-sm">
+                    <button onclick="switchTab('tab-exec')" class="tab-btn px-3 py-2 font-semibold border-b-2 border-rhRed text-rhRed whitespace-nowrap">Executive Baseline</button>
+                    <button onclick="switchTab('tab-security')" class="tab-btn px-3 py-2 font-semibold border-b-2 border-transparent text-gray-500 hover:text-rhBlack whitespace-nowrap">Security & Compliance</button>
+                    <button onclick="switchTab('tab-uc1')" class="tab-btn px-3 py-2 font-semibold border-b-2 border-transparent text-gray-500 hover:text-rhBlack whitespace-nowrap">AML & Risk Triage</button>
+                    <button onclick="switchTab('tab-uc2')" class="tab-btn px-3 py-2 font-semibold border-b-2 border-transparent text-gray-500 hover:text-rhBlack whitespace-nowrap">Product Management</button>
+                    <button onclick="switchTab('tab-tco')" class="tab-btn px-3 py-2 font-semibold border-b-2 border-transparent text-gray-500 hover:text-rhBlack whitespace-nowrap">TCO & Scale</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full pb-24">
+
+        <div id="tab-exec" class="tab-content active">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h1 class="text-4xl font-bold mb-6">Securing AI for Enterprise Banking</h1>
+                    <p class="text-lg text-gray-700 mb-6">Financial institutions require AI architectures that adhere to stringent regulatory frameworks and data sovereignty mandates. Red Hat provides a unified ML/Ops foundation designed to keep sensitive financial data firmly within the enterprise perimeter.</p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start"><i class="fa-solid fa-building-columns text-rhRed mt-1 mr-3"></i><span><strong>Regulatory Compliance:</strong> Architecture designed to support DORA, PCI-DSS, and GLBA requirements.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-money-bill-trend-up text-rhRed mt-1 mr-3"></i><span><strong>Accelerate Financial Products:</strong> Utilize InstructLab to align models on proprietary market research and risk policies.</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-chart-line text-rhRed mt-1 mr-3"></i><span><strong>Predictable OpEx:</strong> Flatten cost curves for high-volume banking workloads using optimized open-source inference.</span></li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 text-center">
+                        <h3 class="text-lg font-bold mb-4 border-b pb-2">The 3-Pillar Architecture</h3>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="bg-rhRed text-white p-3 rounded shadow">
+                                <i class="fa-solid fa-server text-xl mb-1"></i>
+                                <p class="font-semibold text-xs">OpenShift AI</p>
+                                <p class="text-[10px] opacity-80 mt-1">ML/Ops Foundation</p>
+                            </div>
+                            <div class="bg-rhBlack text-white p-3 rounded shadow">
+                                <i class="fa-solid fa-brain text-xl mb-1"></i>
+                                <p class="font-semibold text-xs">InstructLab</p>
+                                <p class="text-[10px] opacity-80 mt-1">Model Alignment</p>
+                            </div>
+                            <div class="bg-gray-800 text-white p-3 rounded shadow">
+                                <i class="fa-brands fa-linux text-xl mb-1"></i>
+                                <p class="font-semibold text-xs">RHEL AI</p>
+                                <p class="text-[10px] opacity-80 mt-1">Optimized Inference</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded shadow-sm">
+                        <p class="italic text-gray-700 text-sm mb-3">"Deploying our transaction analysis models on Red Hat OpenShift AI allowed us to completely disconnect our AI workloads from public networks. We achieved the necessary throughput for real-time risk scoring without exposing customer PII to external API providers."</p>
+                        <p class="text-xs font-bold text-gray-900">— Chief Information Officer, Tier-1 Global Bank</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-security" class="tab-content">
+            <h2 class="text-3xl font-bold mb-2">The Data Sovereignty Imperative</h2>
+            <p class="text-gray-600 mb-8 max-w-3xl">In the financial sector, transmitting customer interactions, account metadata, or proprietary trading algorithms to public LLM APIs constitutes an unacceptable risk. Red Hat isolates your intellectual property and customer data.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl border border-red-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-red-500"></div>
+                    <h3 class="font-bold text-red-700 mb-4 text-lg"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Public API Risk</h3>
+                    <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <div class="text-center w-1/3">
+                            <i class="fa-solid fa-file-invoice-dollar text-gray-700 text-3xl mb-2"></i>
+                            <p class="text-xs font-semibold">Financial Data / PII</p>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center">
+                            <span class="text-[10px] text-red-600 font-bold uppercase tracking-wide mb-1">Data Leaves VPC</span>
+                            <div class="h-0.5 w-full bg-red-400 relative">
+                                <i class="fa-solid fa-chevron-right text-red-500 absolute right-0 -top-2"></i>
+                            </div>
+                        </div>
+                        <div class="text-center w-1/3">
+                            <i class="fa-solid fa-cloud text-red-500 text-3xl mb-2"></i>
+                            <p class="text-xs font-semibold">Public LLM API</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4 leading-relaxed">Processing transaction data through external endpoints creates severe compliance liabilities under GDPR and introduces third-party security vulnerabilities.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-green-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-green-500"></div>
+                    <h3 class="font-bold text-green-700 mb-4 text-lg"><i class="fa-solid fa-shield-halved mr-2"></i>OpenShift AI Architecture</h3>
+                    <div class="flex items-center justify-between bg-green-50 p-4 rounded-lg border border-green-200">
+                        <div class="text-center w-1/3 z-10">
+                            <i class="fa-solid fa-file-invoice-dollar text-green-800 text-3xl mb-2"></i>
+                            <p class="text-xs font-semibold">Financial Data / PII</p>
+                        </div>
+                        <div class="flex-grow flex flex-col items-center z-10">
+                            <span class="text-[10px] text-green-700 font-bold uppercase tracking-wide mb-1">Internal Network</span>
+                            <div class="h-0.5 w-full bg-green-500 relative">
+                                <i class="fa-solid fa-chevron-right text-green-600 absolute right-0 -top-2"></i>
+                            </div>
+                        </div>
+                        <div class="text-center w-1/3 z-10">
+                            <i class="fa-brands fa-redhat text-rhRed text-3xl mb-2"></i>
+                            <p class="text-xs font-semibold">Internal Inference</p>
+                        </div>
+                        <div class="absolute inset-x-4 inset-y-16 border-2 border-dashed border-green-400 rounded-lg pointer-events-none">
+                            <span class="absolute -top-3 left-4 bg-green-50 px-2 text-[10px] font-bold text-green-600">Enterprise Firewall / On-Premise</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4 leading-relaxed">Models process data within your established infrastructure. Supports fully air-gapped deployments, ensuring strict adherence to data residency laws.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
+                    <i class="fa-solid fa-user-shield text-rhRed text-2xl mb-3"></i>
+                    <h4 class="font-bold mb-2">Enterprise RBAC</h4>
+                    <p class="text-sm text-gray-600">Enforce strict Role-Based Access Control. Limit access to specialized financial models to specific departments (e.g., Risk, Trading, Product).</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
+                    <i class="fa-solid fa-network-wired text-rhRed text-2xl mb-3"></i>
+                    <h4 class="font-bold mb-2">Hybrid Cloud Flexibility</h4>
+                    <p class="text-sm text-gray-600">Deploy OpenShift AI adjacent to your core banking systems, whether they reside in private data centers, AWS, Azure, or hybrid environments.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-100">
+                    <i class="fa-solid fa-clipboard-check text-rhRed text-2xl mb-3"></i>
+                    <h4 class="font-bold mb-2">Auditability & Lineage</h4>
+                    <p class="text-sm text-gray-600">Maintain transparent records of model versions, training data sources, and synthetic data generation for internal audits and regulatory reporting.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-uc1" class="tab-content">
+            <h2 class="text-3xl font-bold mb-4">Use Case 1: AML & Risk Alert Triage</h2>
+            <p class="text-gray-600 mb-8 max-w-4xl leading-relaxed">Anti-Money Laundering (AML) and compliance teams are frequently overwhelmed by high volumes of false-positive alerts. Analysts spend hours manually reviewing transaction histories, unstructured communications, and KYC documents. By deploying a specialized, internally hosted LLM on OpenShift AI, banks can automate the initial synthesis of these alerts, providing investigators with concise, fact-based summaries while maintaining strict data confidentiality.</p>
+            
+            <div class="bg-white rounded-xl shadow-md p-8 border border-gray-200">
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-6 md:space-y-0">
+                    <div class="text-center w-full md:w-1/4">
+                        <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3 border border-blue-100">
+                            <i class="fa-solid fa-file-invoice text-blue-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold">1. Data Ingestion</h4>
+                        <p class="text-xs text-gray-500 mt-2">Unstructured data (emails, wire transfer notes, historical risk reports) is securely routed to the internal model.</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-gray-300 hidden md:block text-2xl"></i>
+                    <div class="text-center w-full md:w-1/4">
+                        <div class="w-16 h-16 bg-rhBlack rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-gears text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold">2. Local Processing</h4>
+                        <p class="text-xs text-gray-500 mt-2">An open-source model (e.g., Granite), aligned specifically to the bank's risk taxonomy via InstructLab, analyzes the data context.</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-gray-300 hidden md:block text-2xl"></i>
+                    <div class="text-center w-full md:w-1/4">
+                        <div class="w-16 h-16 bg-rhRed rounded-full flex items-center justify-center mx-auto mb-3 border border-red-700">
+                            <i class="fa-solid fa-magnifying-glass-chart text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold">3. Investigator Output</h4>
+                        <p class="text-xs text-gray-500 mt-2">The system generates a structured risk summary, highlighting key discrepancies and reducing manual review time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-uc2" class="tab-content">
+            <h2 class="text-3xl font-bold mb-4">Use Case 2: AI-Driven Financial Product Management</h2>
+            <p class="text-gray-600 mb-8 max-w-4xl leading-relaxed">Developing new financial products (e.g., specialized credit cards, tiered loan structures) requires cross-referencing competitor data, internal risk appetite, historical customer adoption metrics, and current regulatory constraints. <b>InstructLab</b> allows the product management team to align an internal model using the bank's proprietary market research and policy documents. Product Managers can then interact with this model to simulate product features, generate compliance checklists, and identify underserved market segments.</p>
+            
+            <div class="rh-gradient text-white rounded-xl shadow-lg p-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm">
+                        <i class="fa-solid fa-book-open-reader text-3xl mb-3 text-blue-300"></i>
+                        <h4 class="font-bold text-sm">Knowledge Contribution</h4>
+                        <p class="text-xs mt-2 opacity-80">Product managers and risk officers input proprietary policy guidelines and market data.</p>
+                    </div>
+                    <div class="p-4 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm border border-red-500 shadow-[0_0_15px_rgba(238,0,0,0.3)]">
+                        <i class="fa-solid fa-brain text-3xl mb-3 text-white"></i>
+                        <h4 class="font-bold text-sm">InstructLab Alignment</h4>
+                        <p class="text-xs mt-2 opacity-80">The system translates plain-text policies into synthetic data to align the model.</p>
+                    </div>
+                    <div class="p-4 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm">
+                        <i class="fa-solid fa-layer-group text-3xl mb-3 text-green-300"></i>
+                        <h4 class="font-bold text-sm">Product Simulation</h4>
+                        <p class="text-xs mt-2 opacity-80">PMs query the model to test proposed features against internal risk parameters.</p>
+                    </div>
+                    <div class="p-4 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm">
+                        <i class="fa-solid fa-rocket text-3xl mb-3 text-red-400"></i>
+                        <h4 class="font-bold text-sm">Accelerated Launch</h4>
+                        <p class="text-xs mt-2 opacity-80">Rapid drafting of product specifications and preliminary compliance documentation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-tco" class="tab-content">
+            <h2 class="text-3xl font-bold mb-4">Total Cost of Ownership (TCO) & Scale</h2>
+            <p class="text-gray-600 mb-8 max-w-3xl">Banking workloads scale rapidly. Transitioning from variable API pricing models to controlled infrastructure expenditures ensures that higher transaction volumes do not equate to exponential cost increases.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl shadow-md border border-gray-200 p-6">
+                    <h3 class="text-lg font-bold mb-4"><i class="fa-solid fa-calculator text-rhRed mr-2"></i>Inference Cost Estimator</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Estimated AI Inferences / Day (e.g., Alert Triage)</label>
+                            <input type="range" id="calc-queries" min="5000" max="250000" step="5000" value="50000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-rhRed" oninput="calculateTCO()">
+                            <div class="text-right text-sm font-bold text-gray-600 mt-1" id="queries-val">50,000</div>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100 grid grid-cols-2 gap-4">
+                            <div class="bg-red-50 p-4 rounded text-center border border-red-100">
+                                <p class="text-xs text-gray-500 uppercase font-bold">Public API Estimate (Mo.)</p>
+                                <p class="text-2xl font-bold text-red-600" id="cost-api">$22,500</p>
+                                <p class="text-[10px] text-gray-400 mt-1">Variable based on $15/1M tokens</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded text-center border border-green-100">
+                                <p class="text-xs text-gray-500 uppercase font-bold">Red Hat AI Cost (Mo.)</p>
+                                <p class="text-2xl font-bold text-green-700" id="cost-rh">Fixed OpEx</p>
+                                <p class="text-[10px] text-gray-400 mt-1">Infrastructure compute + Subscription</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-gray-50 rounded text-sm text-gray-600">
+                            <i class="fa-solid fa-circle-info text-blue-500 mr-2"></i>As inference volumes increase, the per-query cost approaches zero on Red Hat infrastructure.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md border border-gray-200 p-6 overflow-hidden">
+                    <h3 class="text-lg font-bold mb-4">Strategic Landscape Matrix</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm text-left">
+                            <thead class="bg-gray-50 text-gray-600">
+                                <tr>
+                                    <th class="py-2 px-3">Capability</th>
+                                    <th class="py-2 px-3 font-bold text-rhRed">Red Hat AI</th>
+                                    <th class="py-2 px-3">Azure OpenAI</th>
+                                    <th class="py-2 px-3">Data Cloud PaaS</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr>
+                                    <td class="py-3 px-3 font-semibold">Cost Structure</td>
+                                    <td class="py-3 px-3 text-green-600"><i class="fa-solid fa-check mr-1"></i> Compute-based</td>
+                                    <td class="py-3 px-3 text-red-500">Token-based</td>
+                                    <td class="py-3 px-3 text-orange-500">High Compute Premium</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-3 font-semibold">Environment</td>
+                                    <td class="py-3 px-3 text-green-600"><i class="fa-solid fa-check mr-1"></i> Hybrid / Air-gapped</td>
+                                    <td class="py-3 px-3 text-orange-500">Azure only</td>
+                                    <td class="py-3 px-3 text-orange-500">Vendor Cloud</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-3 font-semibold">Alignment Method</td>
+                                    <td class="py-3 px-3 text-green-600"><i class="fa-solid fa-check mr-1"></i> InstructLab</td>
+                                    <td class="py-3 px-3 text-orange-500">Traditional fine-tuning</td>
+                                    <td class="py-3 px-3 text-orange-500">Platform-specific tooling</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-3 font-semibold">Infrastructure Lock-in</td>
+                                    <td class="py-3 px-3 text-green-600"><i class="fa-solid fa-check mr-1"></i> Low (Open Source)</td>
+                                    <td class="py-3 px-3 text-red-500">High</td>
+                                    <td class="py-3 px-3 text-red-500">High</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <button onclick="toggleModal()" class="fixed bottom-6 right-6 bg-rhDark hover:bg-black text-white px-4 py-3 rounded-full shadow-2xl transition-all z-50 flex items-center space-x-2 border border-gray-700">
+        <i class="fa-solid fa-user-tie"></i>
+        <span class="text-sm font-semibold">Presenter Cheat-Sheet</span>
+    </button>
+
+    <div id="objection-modal" class="fixed inset-0 z-50 flex items-center justify-center modal-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm" onclick="toggleModal()"></div>
+        <div class="relative bg-white rounded-xl shadow-2xl max-w-2xl w-full mx-4 border border-gray-200">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 bg-gray-50 rounded-t-xl">
+                <h3 class="text-xl font-bold text-gray-800"><i class="fa-solid fa-clipboard-list text-rhRed mr-2"></i>Objection Handling (Internal Use)</h3>
+                <button onclick="toggleModal()" class="text-gray-400 hover:text-red-500 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+                <div>
+                    <h4 class="font-bold text-red-700 text-sm">Objection: "We are an Azure shop. Why not just use Azure OpenAI?"</h4>
+                    <div class="bg-red-50 p-3 rounded mt-1 border border-red-100 text-sm text-gray-700">
+                        <strong>Response:</strong> "Azure OpenAI is a powerful tool, but it locks your AI capabilities entirely into the Azure ecosystem and maintains a per-token cost structure. Red Hat AI allows you to run workloads on your existing Azure infrastructure via Azure Red Hat OpenShift (ARO), while preserving the capability to move specific, highly sensitive models to your on-premises data centers without rewriting the architecture."
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-red-700 text-sm">Objection: "How do we validate the models for regulatory audit?"</h4>
+                    <div class="bg-red-50 p-3 rounded mt-1 border border-red-100 text-sm text-gray-700">
+                        <strong>Response:</strong> "Because we utilize open-source models (like Granite) and open-source tooling (InstructLab), you have complete visibility into the model weights and the synthetic data generated during alignment. Unlike proprietary black-box APIs, you can provide regulators with exact lineage for how the model arrived at its state."
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-red-700 text-sm">Objection: "Our Product Managers aren't data scientists."</h4>
+                    <div class="bg-red-50 p-3 rounded mt-1 border border-red-100 text-sm text-gray-700">
+                        <strong>Response:</strong> "InstructLab is designed precisely for domain experts. Product Managers contribute skills and knowledge in standard text formats or structured documents. The tool abstracts the complex machine learning orchestration, generating synthetic data and aligning the model without requiring Python or PyTorch expertise."
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t bg-gray-50 rounded-b-xl text-right">
+                <button onclick="toggleModal()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded font-semibold text-sm transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-rhRed', 'text-rhRed');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('border-transparent', 'text-gray-500');
+            activeBtn.classList.add('border-rhRed', 'text-rhRed');
+        }
+
+        function calculateTCO() {
+            const queries = document.getElementById('calc-queries').value;
+            document.getElementById('queries-val').innerText = Number(queries).toLocaleString();
+            
+            // Assume avg 1000 tokens per transaction (prompt + completion)
+            const tokensPerMonth = queries * 30 * 1000;
+            const apiCost = (tokensPerMonth / 1000000) * 15;
+            
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                maximumFractionDigits: 0
+            });
+            
+            document.getElementById('cost-api').innerText = formatter.format(apiCost);
+            
+            if(apiCost > 15000) {
+                document.getElementById('cost-rh').innerText = "Fixed OpEx (High ROI)";
+                document.getElementById('cost-rh').classList.replace('text-green-700', 'text-green-500');
+            } else {
+                document.getElementById('cost-rh').innerText = "Fixed OpEx";
+                document.getElementById('cost-rh').classList.replace('text-green-500', 'text-green-700');
+            }
+        }
+        
+        calculateTCO();
+
+        function toggleModal() {
+            const modal = document.getElementById('objection-modal');
+            if (modal.classList.contains('modal-hidden')) {
+                modal.classList.remove('modal-hidden');
+                modal.classList.add('modal-active');
+            } else {
+                modal.classList.remove('modal-active');
+                modal.classList.add('modal-hidden');
+            }
+        }
+    </script>
+</body>
+</html>
